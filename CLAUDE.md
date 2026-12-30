@@ -7,6 +7,8 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 
 - **The app decides every fact**: ₱500 to ₱50,000 in steps of ₱100, 180 days, 3, 6 or 8 payments every 15 days and a small final payment on day 180, one loan at a time, Copperstone Lending Inc. and its numbers. Never type one from memory: `node tools/from-app.mjs <the app's folder> --check` compares them.
 - "Pay", never "repay". Never "credit limit". Never an example of what a loan costs. Never say or suggest that the full amount is paid out. No numbers of users and no ratings that we don't have.
+- “Pay a little at a time” shows the 3, 6 or 8 payments only. The 180 days are one very small line with a star under the ring; the small final payment is not named there.
+- How that ring answers is settled: a piece pointed at is lit at once, with a ring of light that stays while it is pointed at; the light takes the nearer way (clockwise or back) and stops at the middle of its outer edge; the number turns with inertia; pieces already paid are `lime50`. Don't change it on the way to something else.
 - Plain, short, friendly English for the Philippines. The phone pictures show no payment amount and no cost either.
 - Every fact is there without JavaScript.
 
@@ -21,6 +23,7 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 ## Motion
 
 - It may show off a little and cost more than the app's. No background animations: the film in the first view is the picture there, not a background. Everything stands still with reduced motion.
+- No confetti anywhere, and no message that pops up over the first view.
 - The film has no pause button. On a phone it fills the first view and the words stand on it, over a black veil; never picture above, words below.
 - The photo at the end and the wordmark in the footer have no entrance animation. The wordmark is filled with Pixel Blast, the brand's green only, no outline; that is allowed there and nowhere else.
 - The page never asks a phone for its movement (the gyroscope): iPhones show a question for that.
