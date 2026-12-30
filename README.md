@@ -1,0 +1,48 @@
+# PocoCash website
+
+The website of PocoCash, in English: one page, no build step, nothing to install. It is a draft and not public yet.
+
+## Look at it
+
+```bash
+python3 -m http.server 8000
+```
+
+Run that in this folder, then open http://localhost:8000. Opened as a file (double click) the page is there too, but its film isn't: a browser only loads that from a server.
+
+Any static host can serve the folder as it is. The film is fetched whole, so the server needn't send files in parts.
+
+## What is where
+
+| | |
+|---|---|
+| `index.html` | every word of the page (the few in the ring of payments are in `site.js`) |
+| `site.css` | the look: the app's tokens, and the page's own sizes and times as `--s-*` |
+| `site.js` | what answers: the menu, the film, the ring of payments, the SEC card |
+| `bits.js` | the animations, adapted from [React Bits](https://reactbits.dev); its first lines say which. `licence-react-bits.txt` has to stay with it |
+| `img/` | the film of the first view and its first picture, the photo at the end, each also for phones; four pictures of the app |
+| `from-app/` | pieces copied from the app: tokens, font, icons, logos, the SEC card, React and Motion. **Never change them here** |
+| `tools/from-app.mjs` | brings those pieces over again and checks the numbers |
+| `components.json` | tells an AI with shadcn's MCP server where React Bits is; the page doesn't use it |
+
+The people in the film and in the photo are generated: they don't exist.
+
+## When the app changes
+
+The app is another repository, `samgestudio-dev/pococash`. A colour, a logo, the SEC card, an amount, the company or one of the four screens in the steps changed there? With both folders next to each other (Node 22 or newer, and Google Chrome for the pictures):
+
+```bash
+node tools/from-app.mjs ../pococash
+```
+
+It copies the pieces, takes the four pictures of the app again and checks that the amounts, the days and the company facts on the page are the app's. Then look at the page, above all at the four pictures. With `--check` at the end it only checks.
+
+## Before it goes public
+
+- **Get the app** (three buttons, marked `data-get` in `index.html`) opens the demo, which asks for a sign-in. Put the Google Play address there, and an App Store one if there is an iPhone version.
+- **Terms and Privacy**: the pages don't exist yet, so the footer has no links to them.
+- **help@pococash.ph** is the demo's address. Is somebody reading it?
+- **A picture for shared links** (`og:image`) needs the site's own address first.
+- **The licence**: look up Copperstone Lending Inc. in the SEC's own list once more; the page links to it.
+- **Legal** reads the page once, also about generated people next to a loan offer.
+- **A real iPhone and a real Android phone**: so far it was only tested in browsers on a computer and in Apple's simulator.
