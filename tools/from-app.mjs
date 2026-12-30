@@ -87,7 +87,9 @@ function check() {
     for (const f of [...PIECES, ...licences(APP)]) { const a = path.join(APP, f), b = path.join(HERE, f); if (fs.existsSync(b) && (!fs.existsSync(a) || !fs.readFileSync(a).equals(fs.readFileSync(b)))) bad.push(`from-app/${f} is not the app's any more: run this without --check, then look at the page`); }
   }
   for (const m of text.match(/\brepay\w*|\bcredit (?:limit|line)|\bavailable credit/gi) || []) bad.push(`“${m}”: the app's PRODUCT.md says not to`);
-  for (const m of html.matchAll(/\b(?:src|srcset|href|data-src|data-phone)="([^"#?]+)/g)) if (!/^[a-z]+:/i.test(m[1]) && !fs.existsSync(path.resolve(SITE, m[1]))) bad.push(`${m[1]} is not there`);
+  for (const m of html.matchAll(/\b(?:src|srcset|href)="([^"#?]+)/g)) if (!/^[a-z]+:/i.test(m[1]) && !fs.existsSync(path.resolve(SITE, m[1]))) bad.push(`${m[1]} is not there`);
+  const clips = +(/data-clips="(\d+)"/.exec(html) || [])[1] || bad.push('the film has no data-clips: how many pieces it is in');   // each piece of the film, for both shapes and in both weights
+  for (const m of html.matchAll(/\bdata-(?:film|phone)="([^"]+)"/g)) for (let i = 1; i <= clips; i++) for (const f of [`${m[1]}-${i}.mp4`, `${m[1]}-${i}-light.mp4`]) if (!fs.existsSync(path.resolve(SITE, f))) bad.push(`${f} is not there`);
   for (const f of PIECES) if (!fs.existsSync(path.join(HERE, f))) bad.push(`from-app/${f} is not there`);
   if (bad.length) { console.error([...new Set(bad)].map(x => 'ERROR ' + x).join('\n')); process.exitCode = 1; }
   else console.log(APP ? 'The amounts, days, company facts and files are right. Look at the times yourself.' : 'Every file is there. The numbers were not checked: that needs the app’s folder.');

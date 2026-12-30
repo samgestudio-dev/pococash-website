@@ -29,6 +29,13 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 - The page never asks a phone for its movement (the gyroscope): iPhones show a question for that.
 - A logo under the mouse: its shadow is whole, and lies over the other row.
 
+## Slow lines (owner, 2026-12-30: the network in the Philippines may be weak, above all the film has to cope)
+
+- What README.md says under “On a slow line” stays true whatever is changed: the words and the photo come first, the film shot by shot, the rest when somebody gets near. Nothing new may come before the photo.
+- The app's styles (`cs-ui.css`) come after the page, for the SEC card and the picture of step 4: always through `appStyles()` (the head of `index.html`). The moving card waits for them, without them it would grow without end.
+- A new film: four shots of about 3.3 seconds without a sound, H.264, the index first; the last half second of each turns into the next one (`--s-t-film`). `wide-N.mp4` 1920 × 1080 at 2,400 kbit/s, `wide-N-light.mp4` 1280 × 720 at 650, `tall-N.mp4` 960 × 1080 at 1,250, `tall-N-light.mp4` 640 × 720 at 420. `photo-hero*.webp` is the very first picture of the first shot, or it jumps when the film begins.
+- Look at it on a slow line too: Chrome's developer tools → Network → Slow 4G, and 3G.
+
 ## Safari on an iPhone or iPad (iOS 26)
 
 - Nothing that can stand still (`sticky`, a fixed layer) may touch the top or the foot of the screen: Safari then fills its bars with one solid colour and cuts the page off. So the first view and the four steps go along with the page there.
