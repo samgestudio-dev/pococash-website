@@ -1,6 +1,4 @@
-/* CashSaya design tokens — made by tools/build-tokens.py from tokens/figma-vars.json (Figma: CashSaya Core). Never edit by hand. */
-/* Light is the default; set data-theme="dark" on <html> (or any subtree) for Dark. */
-/* Fixed-dark surfaces (Home dark header, camera) keep data-theme="light" on their container. */
+/* From the PocoCash app, brought here by tools/from-app.mjs: change it there */
 :root {
   --color-black: #000000;
   --color-white: #ffffff;
@@ -85,51 +83,45 @@
   --color-paperAlpha0: rgba(245, 245, 245, 0.00);
   --color-inkAlpha55: rgba(18, 18, 18, 0.55);
   --color-inkAlpha0: rgba(18, 18, 18, 0.00);
-  /* sizing */
-  --space-neg-600: -1rem;  /* -16px */
-  --space-0: 0;  /* 0px */
-  --space-100: 0.25rem;  /* 4px */
-  --space-300: 0.5rem;  /* 8px */
-  --space-500: 0.75rem;  /* 12px */
-  --space-550: 0.875rem;  /* 14px */
-  --space-600: 1rem;  /* 16px */
-  --space-700: 1.25rem;  /* 20px */
-  --space-800: 1.5rem;  /* 24px */
-  --space-850: 1.75rem;  /* 28px */
-  --space-900: 2rem;  /* 32px */
-  --space-950: 2.25rem;  /* 36px */
-  --space-1000: 2.5rem;  /* 40px */
-  --space-1100: 2.75rem;  /* 44px */
-  --space-1200: 3rem;  /* 48px */
-  --space-1400: 3.5rem;  /* 56px */
-  --space-1600: 4rem;  /* 64px */
-  --space-2400: 6rem;  /* 96px */
-  --space-2800: 7rem;  /* 112px */
-  --space-3200: 8rem;  /* 128px */
-  /* radius */
-  --radius-0: 0;  /* 0px */
-  --radius-100: 0.125rem;  /* 2px */
-  --radius-200: 0.25rem;  /* 4px */
-  --radius-300: 0.75rem;  /* 12px */
-  --radius-400: 1.25rem;  /* 20px */
-  --radius-500: 1.75rem;  /* 28px */
-  --radius-600: 2rem;  /* 32px */
-  --radius-full: 999px;  /* 999px */
-  /* border */
+  --space-neg-600: -1rem;
+  --space-0: 0;
+  --space-100: 0.25rem;
+  --space-300: 0.5rem;
+  --space-500: 0.75rem;
+  --space-550: 0.875rem;
+  --space-600: 1rem;
+  --space-700: 1.25rem;
+  --space-800: 1.5rem;
+  --space-850: 1.75rem;
+  --space-900: 2rem;
+  --space-950: 2.25rem;
+  --space-1000: 2.5rem;
+  --space-1100: 2.75rem;
+  --space-1200: 3rem;
+  --space-1400: 3.5rem;
+  --space-1600: 4rem;
+  --space-2400: 6rem;
+  --space-2800: 7rem;
+  --space-3200: 8rem;
+  --radius-0: 0;
+  --radius-100: 0.125rem;
+  --radius-200: 0.25rem;
+  --radius-300: 0.75rem;
+  --radius-400: 1.25rem;
+  --radius-500: 1.75rem;
+  --radius-600: 2rem;
+  --radius-full: 999px;
   --border-width-hairline: 1px;
   --border-width-100: 1px;
   --border-width-150: 1.5px;
   --border-width-200: 2px;
   --border-width-300: 3px;
   --border-width-400: 4px;
-  /* size */
-  --size-wheel-column: 16.5rem;  /* 264px */
-  --size-camera-bottom: 7.375rem;  /* 118px */
-  /* opacity */
-  --opacity-disabled: 0.4;  /* 40% */
-  --opacity-wheel-near: 0.7;  /* 70% */
-  --opacity-wheel-far: 0.35;  /* 35% */
-  /* typography */
+  --size-wheel-column: 16.5rem;
+  --size-camera-bottom: 7.375rem;
+  --opacity-disabled: 0.4;
+  --opacity-wheel-near: 0.7;
+  --opacity-wheel-far: 0.35;
   --font-family-sans: 'Nunito Sans', system-ui, sans-serif;
   --font-family-mono: 'Nunito Sans', ui-monospace, monospace;
   --font-weight-regular: 400;
@@ -157,7 +149,6 @@
   --font-line-height-44: 2.75rem;
   --font-line-height-48: 3rem;
   --font-line-height-56: 3.5rem;
-  /* type scale · Regular */
   --type-heading-xxlarge-size: var(--font-size-40);
   --type-heading-xxlarge-line-height: var(--font-line-height-48);
   --type-heading-xlarge-size: var(--font-size-36);
@@ -172,7 +163,6 @@
   --type-display-large-line-height: var(--font-line-height-56);
   --type-display-medium-size: var(--font-size-36);
   --type-display-medium-line-height: var(--font-line-height-44);
-  /* semantic · Light */
   --content-primary: var(--color-ink);
   --content-secondary: var(--color-gray800);
   --content-tertiary: var(--color-gray700);
@@ -231,7 +221,6 @@
   --elevation-floating: 0px 4px 16px 0px var(--shadow-floating);
   color-scheme: light;
 }
-/* type scale · Compact: phones narrower than 390 (360, 375 …): large text goes one step down; 20 and smaller stays */
 @media (max-width: 389.98px) { :root {
   --type-heading-xxlarge-size: var(--font-size-36);
   --type-heading-xxlarge-line-height: var(--font-line-height-44);
@@ -338,7 +327,6 @@
   --shadow-floating: var(--color-shadowAlpha16);
   color-scheme: light;
 }
-/* text styles */
 .cs-t-heading-xxlarge { font-family: var(--font-family-sans); font-weight: var(--font-weight-bold); font-size: var(--type-heading-xxlarge-size); line-height: var(--type-heading-xxlarge-line-height); letter-spacing: -0.01em; }
 .cs-t-heading-xlarge { font-family: var(--font-family-sans); font-weight: var(--font-weight-bold); font-size: var(--type-heading-xlarge-size); line-height: var(--type-heading-xlarge-line-height); letter-spacing: -0.01em; }
 .cs-t-heading-large { font-family: var(--font-family-sans); font-weight: var(--font-weight-bold); font-size: var(--type-heading-large-size); line-height: var(--type-heading-large-line-height); letter-spacing: -0.01em; }

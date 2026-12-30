@@ -23,10 +23,32 @@ const PIECES = [...new Set([...html.matchAll(/\b(?:src|srcset|href)="from-app\/(
   .concat('shared/cs-ui/assets/brand/pococash-symbol-white.svg'))].sort();
 const licences = root => [...new Set(PIECES.filter(f => /^(vendor|assets\/fonts)\//.test(f)).map(f => path.dirname(f)))].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => /^(LICENSE|OFL)/.test(f)).map(f => d + '/' + f));
 
+/* bare(text, 'css' | 'js'): the same file without its comments. Strings, templates and regular expressions are copied as they are */
+function bare(s, kind) {
+  const js = kind === 'js', deep = []; let out = '', i = 0, depth = 0;
+  const quoted = q => { const from = i++; while (i < s.length && s[i] !== q) i += s[i] === '\\' ? 2 : 1; return s.slice(from, ++i); };
+  const template = () => { const from = i; while (i < s.length) { if (s[i] === '\\') { i += 2; continue; } if (s[i] === '`') { i++; return s.slice(from, i); } if (s[i] === '$' && s[i + 1] === '{') { i += 2; deep.push(depth++); return s.slice(from, i); } i++; } return s.slice(from); };
+  const pattern = () => { const from = i++; let set = false; while (i < s.length && (set || s[i] !== '/')) { if (s[i] === '[') set = true; else if (s[i] === ']') set = false; i += s[i] === '\\' ? 2 : 1; } i++; return s.slice(from, i); };
+  while (i < s.length) {
+    const c = s[i], d = s[i + 1];
+    if (c === '/' && d === '*') { i = s.indexOf('*/', i + 2) + 2; if (/\S$/.test(out) && /\S/.test(s[i] || '')) out += ' '; continue; }
+    if (js && c === '/' && d === '/') { while (i < s.length && s[i] !== '\n') i++; continue; }
+    if (c === '"' || c === "'") { out += quoted(c); continue; }
+    if (js && c === '`') { i++; out += '`' + template(); continue; }
+    if (js && c === '/' && /(^|[=(,:[!&|?{};+\-*%<>~^\n]|\breturn|\btypeof|\bcase|=>)$/.test(out.trimEnd())) { out += pattern(); continue; }
+    if (c === '{') depth++;
+    if (c === '}') { depth--; if (js && deep.length && deep[deep.length - 1] === depth) { deep.pop(); i++; out += '}' + template(); continue; } }
+    out += c; i++;
+  }
+  return out.replace(/[ \t]+$/gm, '').replace(/\n{2,}/g, '\n').replace(/^\n/, '');
+}
+/* what of a file goes into from-app/: a library, the font and a picture as they are, the app's own scripts and styles without their comments, which are notes for its makers */
+const own = f => /\.(js|css)$/.test(f) && !f.startsWith('vendor/'), copy = f => { const b = fs.readFileSync(path.join(APP, f)); return own(f) ? Buffer.from('/* From the PocoCash app, brought here by tools/from-app.mjs: change it there */\n' + bare(b.toString('utf8'), path.extname(f).slice(1))) : b; };
+
 function pieces() {
   for (const f of PIECES) if (!fs.existsSync(path.join(APP, f))) stop(`${f} is not in the app any more: the page still asks for it`);
   fs.rmSync(HERE, { recursive: true, force: true }); const all = [...PIECES, ...licences(APP)];
-  for (const f of all) { fs.mkdirSync(path.dirname(path.join(HERE, f)), { recursive: true }); fs.copyFileSync(path.join(APP, f), path.join(HERE, f)); }
+  for (const f of all) { fs.mkdirSync(path.dirname(path.join(HERE, f)), { recursive: true }); fs.writeFileSync(path.join(HERE, f), copy(f)); }
   console.log(`from-app/  ${all.length} files`);
 }
 
@@ -84,7 +106,7 @@ function check() {
     want('the ring', `EVERY = ${D.EVERY},`, script); for (const n of D.TERM_N) want('a choice of the ring', `name="n" value="${n}"`, html);
     /* no other peso amount than these three: never an example of what a loan costs */
     const ok = [D.LIMIT, D.MIN, D.STEP].map(peso); for (const m of text.match(/₱\s?[\d,.]*\d/g) || []) if (!ok.includes(m)) bad.push(`${m} is a peso amount that is not in the list: the site shows no example of what a loan costs`);
-    for (const f of [...PIECES, ...licences(APP)]) { const a = path.join(APP, f), b = path.join(HERE, f); if (fs.existsSync(b) && (!fs.existsSync(a) || !fs.readFileSync(a).equals(fs.readFileSync(b)))) bad.push(`from-app/${f} is not the app's any more: run this without --check, then look at the page`); }
+    for (const f of [...PIECES, ...licences(APP)]) { const a = path.join(APP, f), b = path.join(HERE, f); if (fs.existsSync(b) && (!fs.existsSync(a) || !copy(f).equals(fs.readFileSync(b)))) bad.push(`from-app/${f} is not the app's any more: run this without --check, then look at the page`); }
   }
   for (const m of text.match(/\brepay\w*|\bcredit (?:limit|line)|\bavailable credit/gi) || []) bad.push(`“${m}”: the app's PRODUCT.md says not to`);
   for (const m of html.matchAll(/\b(?:src|srcset|href)="([^"#?]+)/g)) if (!/^[a-z]+:/i.test(m[1]) && !fs.existsSync(path.resolve(SITE, m[1]))) bad.push(`${m[1]} is not there`);

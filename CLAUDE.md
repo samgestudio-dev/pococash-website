@@ -7,7 +7,7 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 
 - **The app decides every fact**: ₱500 to ₱50,000 in steps of ₱100, 180 days, 3, 6 or 8 payments every 15 days and a small final payment on day 180, one loan at a time, Copperstone Lending Inc. and its numbers. Never type one from memory: `node tools/from-app.mjs <the app's folder> --check` compares them.
 - "Pay", never "repay". Never "credit limit". Never an example of what a loan costs. Never say or suggest that the full amount is paid out. No numbers of users and no ratings that we don't have.
-- “Pay a little at a time” shows the 3, 6 or 8 payments only. The 180 days are one very small line with a star under the ring; the small final payment is not named there.
+- “Pay a little at a time” is about the 3, 6 or 8 payments. The 180 days are one very small line with a star under the ring (owner).
 - How that ring answers is settled: a piece pointed at is lit at once, with a ring of light that stays while it is pointed at; the light takes the nearer way (clockwise or back) and stops at the middle of its outer edge; the number turns with inertia; pieces already paid are `lime50`. Don't change it on the way to something else.
 - Plain, short, friendly English for the Philippines. The phone pictures show no payment amount and no cost either.
 - Every fact is there without JavaScript.
@@ -15,7 +15,7 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 ## Look
 
 - Colours, spacing, corners and type are the app's tokens (`from-app/tokens/tokens.css`). A value with no token is a named `--s-*` in `site.css`, with a note. Sizes in rem.
-- Nothing in `from-app/` is changed here. The SEC card is the app's component: change it in the app, then bring it over.
+- Nothing in `from-app/` is changed here; the tool leaves out the comments of the app's own files. The SEC card is the app's component: change it in the app, then bring it over.
 - Lime marks a small piece and the main button, never words on white.
 - People: real-looking Filipinos in smart casual, in whole scenes. No dark gradient inside a picture or film: it is CSS.
 - The room between the parts of the page: larger on a computer, smaller on a phone (`--s-y`).
@@ -34,7 +34,7 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 - What README.md says under “On a slow line” stays true whatever is changed: the words and the photo come first, the film shot by shot, the rest when somebody gets near. Nothing new may come before the photo.
 - The app's styles (`cs-ui.css`) come after the page, for the SEC card and the picture of step 4: always through `appStyles()` (the head of `index.html`). The moving card waits for them, without them it would grow without end.
 - A new film: four shots of about 3.3 seconds without a sound, H.264, the index first; the last half second of each turns into the next one (`--s-t-film`). `wide-N.mp4` 1920 × 1080 at 2,400 kbit/s, `wide-N-light.mp4` 1280 × 720 at 650, `tall-N.mp4` 960 × 1080 at 1,250, `tall-N-light.mp4` 640 × 720 at 420. `photo-hero*.webp` is the very first picture of the first shot, or it jumps when the film begins.
-- Look at it on a slow line too: Chrome's developer tools → Network → Slow 4G, and 3G.
+- Look at it on a slow line too: Chrome's developer tools → Network → Slow 4G (the light film comes) and 3G (so slow that the photo stays).
 
 ## Safari on an iPhone or iPad (iOS 26)
 
