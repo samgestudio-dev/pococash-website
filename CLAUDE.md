@@ -33,7 +33,7 @@ The owner (Sam) is a designer: answer in plain language, in the language he writ
 
 - What README.md says under “On a slow line” stays true whatever is changed: the words and the photo come first, the film shot by shot, the rest when somebody gets near. Nothing new may come before the photo.
 - The app's styles (`cs-ui.css`) come after the page, for the SEC card and the picture of step 4: always through `appStyles()` (the head of `index.html`). The moving card waits for them, without them it would grow without end.
-- A new film: four shots of about 3.3 seconds without a sound, H.264, the index first; the last half second of each turns into the next one (`--s-t-film`). `wide-N.mp4` 1920 × 1080 at 2,400 kbit/s, `wide-N-light.mp4` 1280 × 720 at 650, `tall-N.mp4` 960 × 1080 at 1,250, `tall-N-light.mp4` 640 × 720 at 420. `photo-hero*.webp` is the very first picture of the first shot, or it jumps when the film begins.
+- A new film: four shots of about 3.5 seconds without a sound, H.264, the index first; the last fifth of a second of each turns into the next one (`--s-t-film`). `wide-N.mp4` 1920 × 1080 at 2,400 kbit/s, `wide-N-light.mp4` 1280 × 720 at 650, `tall-N.mp4` 960 × 1080 at 1,250, `tall-N-light.mp4` 640 × 720 at 420. `photo-hero*.webp` is the very first picture of the first shot, or it jumps when the film begins.
 - Look at it on a slow line too: Chrome's developer tools → Network → Slow 4G (the light film comes) and 3G (so slow that the photo stays).
 
 ## Safari on an iPhone or iPad (iOS 26)

@@ -16,7 +16,7 @@ Any static host can serve the folder as it is. The film comes in small files, ea
 
 Many people will open this page on a weak connection, so what they came for comes first:
 
-1. The words and the photo in the first view, about 110 KB in all on a phone.
+1. The words and the photo in the first view, about 115 KB in all on a phone.
 2. The film, one shot after the other. Each is a file of its own, played only when all of it is there: the film starts early and never stops to wait. How fast the page itself came decides between a good and a light version (a third of the data). With a data saver, on a very slow line or with reduced motion there is no film: the photo stays.
 3. Everything further down when somebody gets near it. React, 130 KB only for the moving light on the SEC card, doesn't come at all on a slow line: the same card stands there without the light.
 4. A stylesheet or a picture that gets lost on the way is asked for twice more, a picture once again when the line is back. A shot of the film is tried again after 4, 15 and 60 seconds; one that is broken is left out and the others go on. A script that never comes: the page is there without what moves.
